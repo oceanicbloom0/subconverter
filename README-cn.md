@@ -340,6 +340,7 @@ http://127.0.0.1:25500/sub?target=%TARGET%&url=%URL%&emoji=%EMOJI%····
 | classic       |  可选 | true / false              | 用于设置是否生成 Clash classical rule-provider                                                                                                                                                                      |
 | tls13         |  可选 | true / false              | 用于设置是否为节点增加tls1.3开启参数                                                                                                                                                                                       |
 | new_name      |  可选 | true / false              | 如果设置为 true，则将启用 Clash 的新组名称 (proxies, proxy-groups, rules)                                                                                                                                                  |
+| ua            |  可选 | shadowrocket%2F2.2.65     | 用于自定义User-Agent字符串，需要经过 [URLEncode](https://www.urlencoder.org/) 处理。如果不指定，将使用默认的User-Agent                                                                                                               |
 
 举个例子：
 
@@ -359,6 +360,25 @@ url=https%3A%2F%2Fdler.cloud%2Fsubscribe%2FABCDE%3Fclash%3Dvmess
 http://127.0.0.1:25500/sub?target=surge&ver=4&tfo=true&udp=true&emoji=true&exclude=%28%E6%B5%81%E9%87%8F%7C%E5%AE%98%E7%BD%91%29&url=https%3A%2F%2Fdler.cloud%2Fsubscribe%2FABCDE%3Fclash%3Dvmess
 
 最后将该链接填写至 Surge 的订阅处就大功告成了。
+```
+
+**使用自定义User-Agent的例子：**
+
+```txt
+有订阅 `https://example.com/subscribe`，想转换成 Clash 的订阅，并指定User-Agent为 `shadowrocket/2.2.65`
+
+首先确认需要用到的参数：
+target=clash 、 ua=shadowrocket/2.2.65
+url=https://example.com/subscribe
+
+然后将需要 URLEncode 的部分进行处理：
+ua=shadowrocket%2F2.2.65
+url=https%3A%2F%2Fexample.com%2Fsubscribe
+
+接着将所有元素进行拼接：
+http://127.0.0.1:25500/sub?target=clash&ua=shadowrocket%2F2.2.65&url=https%3A%2F%2Fexample.com%2Fsubscribe
+
+这样在获取订阅时就会使用指定的User-Agent字符串。
 ```
 
 ### 配置档案
